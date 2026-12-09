@@ -8,7 +8,7 @@ For each instance, it:
 3. Updates the instance to a version of the integration that references the reusable connection.
 4. Points the instance at the new customer connection and redeploys it.
 
-See [Migrating to reusable connections](https://prismatic.io/docs/integrations/connections/migrate-to-reusable-connections/) for the full process, including how to prepare the reusable connection and the new integration version.
+See [Migrating to reusable connections](https://prismatic.io/docs/integrations/connections/migrating-to-reusable-connections/) for the full process, including how to prepare the reusable connection and the new integration version.
 
 ## Before you run this script
 
@@ -16,7 +16,7 @@ See [Migrating to reusable connections](https://prismatic.io/docs/integrations/c
    Tokens issued to one OAuth 2.0 client can't be refreshed with another client's credentials.
 2. Publish a new version of your integration that replaces the integration-scoped connection with a reference to the reusable connection.
    In a code-native integration, keep the config variable's name and use `customerActivatedConnection({ stableKey: "..." })`.
-3. Run the script as a Prismatic user who can view sensitive organization and customer data, like an owner, admin or integrator.
+3. Run the script as a Prismatic user who can view sensitive organization and customer data, like an owner, admin, or integrator.
    Other users can't read the tokens and credentials stored on an instance's connection.
 
 ## Running this script
