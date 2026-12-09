@@ -1,0 +1,27 @@
+{
+  "name": "sync-reusable-connections",
+  "version": "1.0.0",
+  "description": "Ensure reusable connections exist in a Prismatic tenant before importing integrations",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx index.ts",
+    "export": "tsx export.ts",
+    "check": "tsc --noEmit"
+  },
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "fetch-retry": "^6.0.0",
+    "graphql": "^16.14.2",
+    "graphql-request": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

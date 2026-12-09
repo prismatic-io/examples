@@ -1,0 +1,42 @@
+{
+  "connections": [
+    {
+      "stableKey": "openai-global",
+      "name": "OpenAI",
+      "description": "Our organization's OpenAI account, shared by all customers",
+      "type": "organization",
+      "component": { "key": "openai", "public": true },
+      "connectionKey": "openAiApiKey",
+      "inputs": {
+        "apiKey": { "env": "OPENAI_API_KEY" }
+      }
+    },
+    {
+      "stableKey": "acme-api-key",
+      "name": "Acme API Key",
+      "description": "Each customer's Acme API key, entered by our team",
+      "type": "organization-customer",
+      "component": { "key": "http", "public": true },
+      "connectionKey": "apiKey",
+      "inputs": {
+        "apiKey": { "suppliedBy": "customer" },
+        "headerName": "X-API-Key",
+        "authScheme": "None"
+      }
+    },
+    {
+      "stableKey": "hubspot-oauth",
+      "name": "HubSpot",
+      "description": "Customers connect their own HubSpot account with OAuth 2.0",
+      "type": "customer",
+      "component": { "key": "hubspot", "public": true },
+      "connectionKey": "oauth2",
+      "inputs": {
+        "authorizeUrl": "https://app.hubspot.com/oauth/authorize",
+        "scopes": "crm.objects.contacts.read crm.objects.contacts.write",
+        "clientId": { "env": "HUBSPOT_CLIENT_ID" },
+        "clientSecret": { "env": "HUBSPOT_CLIENT_SECRET" }
+      }
+    }
+  ]
+}
