@@ -7,6 +7,9 @@
   "scripts": {
     "backup": "tsx src/index.ts backup",
     "restore": "tsx src/index.ts restore",
+    "connections:backup": "tsx src/connections/index.ts backup",
+    "connections:restore": "tsx src/connections/index.ts restore",
+    "connections:bind": "tsx src/connections/index.ts bind",
     "check": "tsc --noEmit"
   },
   "author": "",
