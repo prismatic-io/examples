@@ -11,6 +11,7 @@ Use them as a starting point for automating your Prismatic tenant.
 | [integration-workflow-migration](./integration-workflow-migration/)       | Convert integration YAML into individual workflow YAML files when moving from the embedded designer to the embedded workflow builder. |
 | [query-customer-usage](./query-customer-usage/)                           | Report instance counts and compute usage per customer, useful for usage-based billing.                                                |
 | [replay-failed-executions](./replay-failed-executions/)                   | Find and replay failed executions for an instance.                                                                                    |
+| [sync-reusable-connections](./sync-reusable-connections/)                 | Ensure reusable connections exist in a tenant, from a definitions file, before you import integrations in CI/CD.                      |
 
 Most scripts authenticate with a Prismatic API token. You can generate one with `prism me:token`.
 See each script's README for setup instructions.
