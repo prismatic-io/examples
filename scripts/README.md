@@ -9,6 +9,7 @@ Use them as a starting point for automating your Prismatic tenant.
 | [create-alert-monitors](./create-alert-monitors/)                         | Idempotently add alert monitors to your instances.                                                                                    |
 | [handle-event-webhooks](./handle-event-webhooks/)                         | A web app that receives Prismatic [event webhooks](https://prismatic.io/docs/webhooks/) and tracks flow webhook URLs in SQLite.       |
 | [integration-workflow-migration](./integration-workflow-migration/)       | Convert integration YAML into individual workflow YAML files when moving from the embedded designer to the embedded workflow builder. |
+| [migrate-to-reusable-connection](./migrate-to-reusable-connection/)       | Move instances from an integration-scoped connection to a reusable customer connection, copying OAuth 2.0 tokens.                     |
 | [query-customer-usage](./query-customer-usage/)                           | Report instance counts and compute usage per customer, useful for usage-based billing.                                                |
 | [replay-failed-executions](./replay-failed-executions/)                   | Find and replay failed executions for an instance.                                                                                    |
 | [sync-reusable-connections](./sync-reusable-connections/)                 | Ensure reusable connections exist in a tenant, from a definitions file, before you import integrations in CI/CD.                      |
