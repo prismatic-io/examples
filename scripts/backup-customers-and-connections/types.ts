@@ -1,14 +1,8 @@
 import path from "path";
+import { messageOf } from "./client";
 
-// Customers and connections are written next to the integration backups, as plain
-// files. restoreData() only walks subdirectories of backups/, so these files do not
-// interfere with it.
-export const backupDirectory = path.join(
-  import.meta.dirname,
-  "..",
-  "..",
-  "backups"
-);
+// This script's backups: customers and connections, as two plain JSON files.
+export const backupDirectory = path.join(import.meta.dirname, "backups");
 export const customersFile = path.join(backupDirectory, "customers.json");
 export const connectionsFile = path.join(backupDirectory, "connections.json");
 
@@ -63,22 +57,31 @@ export interface Connection {
   customerConfigVariables: { nodes: CustomerConnection[] };
 }
 
-export interface MutationErrors {
-  errors: { field: string; messages: string[] }[];
-}
+/**
+ * Command output: one "[status] label" line per item, an "[error] label: message"
+ * line per failure, and a count of each status at the end. Any error makes the
+ * command exit with code 1.
+ */
+export function createReport() {
+  const counts = new Map<string, number>();
+  const count = (status: string) =>
+    counts.set(status, (counts.get(status) ?? 0) + 1);
 
-export function throwOnErrors(action: string, payload: MutationErrors) {
-  if (payload.errors.length > 0) {
-    const details = payload.errors
-      .map((e) => `${e.field}: ${e.messages.join(", ")}`)
-      .join("; ");
-    throw new Error(`${action} failed: ${details}`);
-  }
-}
-
-/** The provider's token response, as Prismatic stores it in a connection's meta. */
-export function tokenFromMeta(meta: string | null) {
-  if (!meta) return null;
-  const parsed = typeof meta === "string" ? JSON.parse(meta) : meta;
-  return parsed?.token ?? null;
+  return {
+    item(status: string, label: string) {
+      count(status);
+      console.log(`[${status}] ${label}`);
+    },
+    error(label: string, error: unknown) {
+      count("error");
+      console.error(`[error] ${label}: ${messageOf(error)}`);
+    },
+    finish() {
+      const summary = [...counts]
+        .map(([status, n]) => `${n} ${status}`)
+        .join(", ");
+      console.log(`\nDone. ${summary || "Nothing to do."}`);
+      if (counts.get("error")) process.exitCode = 1;
+    },
+  };
 }

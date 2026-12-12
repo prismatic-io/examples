@@ -1,0 +1,28 @@
+{
+  "name": "backup-customers-and-connections",
+  "version": "1.0.0",
+  "description": "Back up and restore Prismatic customers and reusable connections",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "backup": "tsx index.ts backup",
+    "restore": "tsx index.ts restore",
+    "bind": "tsx index.ts bind",
+    "check": "tsc --noEmit"
+  },
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "fetch-retry": "^6.0.0",
+    "graphql": "^16.14.2",
+    "graphql-request": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
