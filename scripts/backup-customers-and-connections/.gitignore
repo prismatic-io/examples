@@ -1,0 +1,2 @@
+# Backups hold connection values and OAuth tokens in plain text
+backups/
