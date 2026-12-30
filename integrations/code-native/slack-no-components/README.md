@@ -45,7 +45,7 @@ tsdown reads `.env.local` at build time and inlines the `SLACK_*` values into th
 
 - Full control over the connection's inputs, scopes and how tokens are used.
 - Access to any Slack endpoint and full control over requests, responses, pagination and error handling.
-- No component dependency, so you don't need to generate or update component manifests.
+- No component package to install or keep up to date.
 
 **Using the connector** ([Slack With Components](../slack-with-components/)) gets you:
 

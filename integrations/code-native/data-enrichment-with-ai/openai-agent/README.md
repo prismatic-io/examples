@@ -1,18 +1,17 @@
 # OpenAI Agent Integration for Prismatic
 
-A reference implementation for building OpenAI agents on Prismatic's Code-Native Integration platform. This repository demonstrates best practices for creating conversational AI integrations with tool usage and agent routing patterns.
+A reference implementation for building OpenAI agents on Prismatic's Code-Native Integration platform. This example demonstrates best practices for creating conversational AI integrations with tool usage and agent routing patterns.
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone and install
-git clone <repository-url>
-cd openai-agent
+git clone https://github.com/prismatic-io/examples.git
+cd examples/integrations/code-native/data-enrichment-with-ai/openai-agent
 npm install
 
-# Set up environment
-cp .env.example .env
-# Add your OpenAI API key to .env
+# Set your OpenAI API key (the chat scripts read it from your shell, not from .env)
+export OPENAI_API_KEY=sk-proj-...
 
 # Test locally with interactive chat
 npm run chat
@@ -21,9 +20,9 @@ npm run chat
 npm run import
 ```
 
-## 📚 Overview
+## Overview
 
-This integration provides six production-ready flows that showcase different OpenAI Agent SDK patterns:
+This integration deploys six flows that showcase different OpenAI Agents SDK patterns:
 
 1. **Basic Chat** - Simple conversational agent
 2. **API Agent** - Wraps your API endpoints as AI tools
@@ -32,9 +31,16 @@ This integration provides six production-ready flows that showcase different Ope
 5. **Agent as Tools** - Compose specialized agents as reusable tools
 6. **Hosted Tools** - OpenAI's built-in web search and code interpreter
 
-## 🎯 Interactive Testing
+The `src/flows/` directory has two more flows. They aren't exported from `src/flows/index.ts`, so they aren't deployed with the integration:
 
-This repository includes interactive chat scripts for testing each flow locally or against deployed Prismatic instances.
+- **Approval Flow** (`agentWithApprovals.ts`) - Asks a person to approve tool calls that write data. Try it locally with `npm run chat:approvals`.
+- **Structured Output** (`agentStructuredOutput.ts`) - Returns a response that conforms to a Zod schema.
+
+To deploy either one, add it to the array in `src/flows/index.ts`.
+
+## Interactive Testing
+
+This example includes interactive chat scripts for testing each flow locally or against deployed Prismatic instances.
 
 ### Local Testing
 
@@ -53,6 +59,7 @@ npm run chat:routing
 # Test other available scripts
 npm run chat:tools        # Agent composition
 npm run chat:hosted       # OpenAI hosted tools
+npm run chat:approvals    # Human approval for tool calls
 npm run chat:integrations # Prismatic integrations as tools
 ```
 
@@ -71,7 +78,7 @@ npm run import
 npm run chat  # Automatically detects Prismatic mode
 ```
 
-## 🔧 Flows
+## Flows
 
 ### 1. Basic Chat (`basicChat`)
 
@@ -160,8 +167,8 @@ Leverages OpenAI's built-in hosted tools.
 
 **Available tools**:
 
-- `web_search` - Real-time web information
-- Other OpenAI-provided tools as available
+- Web search - Real-time web information
+- Code interpreter - Runs code in OpenAI's sandbox
 
 **Use cases**: Current events, web research, real-time data
 
@@ -172,7 +179,7 @@ npm run chat:hosted
 # Try: "Search for the latest AI news"
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ### Flow Input/Output Types
 
@@ -262,7 +269,7 @@ export const myFlow = flow({
 });
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 openai-agent/
@@ -315,9 +322,11 @@ openai-agent/
 └── README.md
 ```
 
-## 🔑 Configuration
+## Configuration
 
 ### Environment Variables
+
+The chat scripts read these variables from your shell. If you'd rather keep them in a file, copy `.env.example` to `.env`, fill in your values, and run `set -a; source .env; set +a` to load them into your shell.
 
 ```bash
 # Required for all flows
@@ -355,7 +364,7 @@ export PRISMATIC_REFRESH_TOKEN=your-token
 npm run chat  # Automatically uses webhook mode
 ```
 
-## 🧩 Extending
+## Extending
 
 ### Adding a New Flow
 
@@ -459,7 +468,7 @@ const getResource = tool({
 export default { getResource };
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Interactive Testing
 
@@ -502,18 +511,14 @@ curl -X POST https://your-webhook-url \
   }'
 ```
 
-## 📚 Resources
+## Resources
 
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-js)
-- [Prismatic Documentation](https://prismatic.io/docs)
+- [Prismatic Documentation](https://prismatic.io/docs/)
 
-## 🤝 Contributing
+## Contributing
 
 This is reference architecture for Prismatic customers. Feel free to:
 
 - Fork and adapt for your use case
 - Submit issues for bugs or questions
-
----
-
-Built with [Prismatic](https://prismatic.io) - The embedded integration platform for B2B software companies

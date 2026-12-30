@@ -56,7 +56,7 @@ The primary flow (`src/flows/newIncidentAlert.ts`) implements a complete inciden
    ```typescript
    // Creates specialized incident management agent
    const agent = await context.components.openai.createAgent({
-     model: "gpt-5-2025-08-07",
+     modelName: "gpt-5-2025-08-07",
      instructions: AGENT_INSTRUCTIONS,
      outputSchema: INCIDENT_RESPONSE_SCHEMA,
      // Agent configuration...

@@ -4,7 +4,7 @@ This connector demonstrates how to build a basic connector that fetches data fro
 
 ## Required packages
 
-This connector depends on two NodeJS packages: [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/proto-loader) and [@grpc/proto-loader](https://www.npmjs.com/package/@grpc/proto-loader), which can be installed with:
+This connector depends on two NodeJS packages: [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/grpc-js) and [@grpc/proto-loader](https://www.npmjs.com/package/@grpc/proto-loader), which can be installed with:
 
 ```sh
 npm install @grpc/grpc-js @grpc/proto-loader

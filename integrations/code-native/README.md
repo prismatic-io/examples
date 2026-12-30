@@ -7,7 +7,7 @@ They are listed in [manifest.json](./manifest.json), and CI validates and builds
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | **AI and MCP**                                                  |                                                                                                          |
 | [generic-mcp-example](./generic-mcp-example/)                   | A minimal MCP tool that searches for people in an external CRM.                                          |
-| [salesforce-mcp](./salesforce-mcp/)                             | A Salesforce MCP tool that searches contacts.                                                            |
+| [salesforce-mcp](./salesforce-mcp/)                             | MCP tools that list and update a user's Salesforce opportunities.                                        |
 | [gong-mcp-flows](./gong-mcp-flows/)                             | MCP tools that list Gong calls, search a user's calls and fetch transcripts.                             |
 | [outlook-mcp-flows](./outlook-mcp-flows/)                       | MCP tools that search and send Outlook email and read and create calendar events.                        |
 | **Data sync and triggers**                                      |                                                                                                          |
@@ -20,7 +20,6 @@ They are listed in [manifest.json](./manifest.json), and CI validates and builds
 | [process-large-files](./process-large-files/)                   | Process large files with Node.js streams.                                                                |
 | [large-file-transfer](./large-file-transfer/)                   | Copy a file of any size between Dropbox folders in chunks, one chunk per batch execution.                |
 | **Slack**                                                       |                                                                                                          |
-| [slack](./slack/)                                               | Send scheduled and webhook-driven Slack messages with dynamic channel selection.                         |
 | [slack-with-components](./slack-with-components/)               | A Slack integration built on the existing Slack connector.                                               |
 | [slack-no-components](./slack-no-components/)                   | The same Slack integration built without existing connectors, for comparison.                            |
 
