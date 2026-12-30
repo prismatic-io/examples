@@ -61,7 +61,7 @@ The primary flow (`src/flows/importReceiptsFromPdFs.ts`) implements a complete r
      branches: {
        "Needs Processing": "The file is an invoice or receipt",
      },
-     model: "gpt-4-turbo-preview",
+     model: "gpt-5-2025-08-07",
      // Classification logic...
    });
    ```

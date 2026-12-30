@@ -57,7 +57,7 @@ The primary flow (`src/flows/createJiraIssueForErrorLogs.ts`) implements a compl
    // Creates AI agent for log analysis
    const createLogAnalyzer = await context.components.openai.createAgent({
      instructions: LOG_ANALYZER_INSTRUCTIONS,
-     model: "gpt-4-mini-2024-07-18",
+     modelName: "gpt-5-mini-2025-08-07",
      outputSchema: JSON.stringify(JIRA_ISSUE_SCHEMA),
      // Analysis configuration...
    });

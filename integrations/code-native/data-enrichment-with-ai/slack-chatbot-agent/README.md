@@ -2,12 +2,12 @@
 
 A production-ready reference implementation for building AI-powered Slack assistants on Prismatic's Code-Native Integration platform using OpenAI's Agent SDK and Slack's Assistant framework.
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone and install
-git clone <repository-url>
-cd slack-chatbot-agent
+git clone https://github.com/prismatic-io/examples.git
+cd examples/integrations/code-native/data-enrichment-with-ai/slack-chatbot-agent
 npm install
 
 # Set up environment
@@ -21,7 +21,7 @@ npm test
 npm run import
 ```
 
-## 📚 Overview
+## Overview
 
 This integration provides a production-ready webhook-based flow that handles Slack Assistant events with AI capabilities, approval workflows, and dynamic tool discovery.
 
@@ -33,7 +33,7 @@ This integration provides a production-ready webhook-based flow that handles Sla
 4. **State Management** - Conversation persistence across message threads
 5. **Multi-tenant Support** - Secure customer isolation with embedded authentication
 
-## 🔧 Flow: Slack Event Handler
+## Flow: Slack Event Handler
 
 ### Description
 
@@ -67,7 +67,7 @@ npm run import  # Build and deploy to Prismatic
 # Test directly in Slack after deployment
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ### Webhook Flow Pattern
 
@@ -144,7 +144,7 @@ instanceState[conversationId] = {
 5. Agent resumes execution with the decision
 6. Process continues or terminates based on approval
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 slack-chatbot-agent/
@@ -207,7 +207,7 @@ slack-chatbot-agent/
 └── README.md
 ```
 
-## 🔑 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -281,7 +281,7 @@ npm run import
    - Start conversation with bot
    - Test approval flows and tools
 
-## 🧩 Extending
+## Extending
 
 ### Adding Custom Tools
 
@@ -362,8 +362,8 @@ instanceState[conversationId] = {
   lastResponseId: result.lastResponseId,
   pendingInterruption: {
     functionId: interruption.rawItem.id,
-    name: interruption.rawItem.name,
-    arguments: interruption.rawItem.arguments,
+    name: interruption.name,
+    arguments: interruption.arguments,
   },
 } as ConversationState;
 
@@ -372,7 +372,7 @@ const agentState = await RunState.fromString(agent, convState.state);
 const result = await run(agent, agentState);
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Development
 
@@ -402,21 +402,17 @@ Unit tests live in `src/index.test.ts` and cover Slack signature verification, r
 - Monitor Slack app insights
 - Check error rates and response times
 
-## 📚 Resources
+## Resources
 
 - [Slack Assistant Framework](https://api.slack.com/docs/assistant) - Official Slack Assistant documentation
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) - Agent SDK documentation
-- [Prismatic Documentation](https://prismatic.io/docs) - Platform documentation
+- [Prismatic Documentation](https://prismatic.io/docs/) - Platform documentation
 - [Slack Bolt SDK](https://slack.dev/bolt-js) - Slack SDK for Node.js
 
-## 🤝 Contributing
+## Contributing
 
 This is reference architecture for Prismatic customers. Feel free to:
 
 - Fork and adapt for your use case
 - Submit issues for bugs or questions
 - Share your extensions and improvements
-
----
-
-Built with [Prismatic](https://prismatic.io) - The embedded integration platform for B2B software companies
